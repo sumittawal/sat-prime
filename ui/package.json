@@ -1,0 +1,4 @@
+{
+  "module": "../fesm2022/sat-prime-ui.mjs",
+  "typings": "../types/sat-prime-ui.d.ts"
+}
