@@ -36,6 +36,14 @@ npm run build:lib       # ng build sat-prime (all entry points)
 npm run start           # ng serve SatPrimeDemo
 npm run test            # unit tests (Vitest via @angular/build:unit-test)
 npm run storybook       # component demos + docs (added in SP-03)
+npm run release         # build + tag dist-v<version> locally; `npm run release -- <remote-url>` pushes the tag
+```
+
+Consuming apps install the tag (bump `projects/sat-prime/package.json` version first). npm 12 blocks
+git dependencies by default, so pass `--allow-git=root` or set `allow-git=root` in the app's `.npmrc`:
+
+```bash
+npm install --allow-git=root "git+https://github.com/sumittawal/sat-prime.git#dist-v0.1.0" primeng @primeuix/themes
 ```
 
 There is no `ng serve` for a library. Use Storybook for component-level work and

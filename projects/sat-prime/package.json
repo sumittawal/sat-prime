@@ -1,12 +1,17 @@
 {
   "name": "sat-prime",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "peerDependencies": {
     "@angular/common": "^22.2.0",
-    "@angular/core": "^22.2.0"
+    "@angular/core": "^22.2.0",
+    "primeng": ">=22.1.4 <23",
+    "@primeuix/themes": "^3.1.0"
   },
   "dependencies": {
     "tslib": "^2.3.0"
   },
-  "sideEffects": false
+  "sideEffects": false,
+  "exports": {
+    "./ui/shell-tokens.css": "./ui/shell-tokens.css"
+  }
 }
