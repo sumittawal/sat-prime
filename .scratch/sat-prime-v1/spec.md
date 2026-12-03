@@ -110,6 +110,7 @@ Field path: 04 → 06 → 07. Toast path: 05 → 14.
 - Supporting non-Aura presets in v1.
 - Publishing `SatPrimeDemo`.
 - Figma API integration.
+- REST API integration.
 
 ## Risks
 
