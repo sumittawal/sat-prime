@@ -22,3 +22,4 @@ export { SatToastService } from './lib/toast/sat-toast';
 export type { SatToastOptions } from './lib/toast/sat-toast';
 export { SatPassword } from './lib/password/sat-password';
 export { SatInputMask } from './lib/input-mask/sat-input-mask';
+export { SatSignature } from './lib/signature/sat-signature';

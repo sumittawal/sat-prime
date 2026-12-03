@@ -19,7 +19,7 @@ Public entry points:
 - `sat-prime/ui` — `SatLabel`, `SatInputText`, `SatTextarea`, `SatPassword`,
   `SatInputMask`, `SatSelect`, `SatMultiSelect`, `SatAutoComplete`, `SatDatePicker`,
   `SatInputNumber`, `SatCascadeSelect`, `SatTreeSelect`, `SatConfirmDialog`, `SatConfirmation`,
-  `SatToastMessage`, `SatToastService`
+  `SatToastMessage`, `SatToastService`, `SatSignature` (needs the `signature_pad` peer)
 
 The `sat-prime` root entry point re-exports both, so either import style works.
 It must reference them by package name (`sat-prime/ui`), not by relative path,
@@ -43,7 +43,7 @@ Consuming apps install the tag (bump `projects/sat-prime/package.json` version f
 git dependencies by default, so pass `--allow-git=root` or set `allow-git=root` in the app's `.npmrc`:
 
 ```bash
-npm install --allow-git=root "git+https://github.com/sumittawal/sat-prime.git#dist-v0.2.0" primeng @primeuix/themes
+npm install --allow-git=root "git+https://github.com/sumittawal/sat-prime.git#dist-v0.3.0" primeng @primeuix/themes signature_pad
 ```
 
 There is no `ng serve` for a library. Use Storybook for component-level work and
