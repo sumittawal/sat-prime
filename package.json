@@ -12,7 +12,8 @@
     "storybook": "storybook dev -p 6006",
     "build:storybook": "storybook build -o dist/storybook/sat-prime",
     "test:visual": "playwright test --grep @visual",
-    "test:a11y": "playwright test --grep @a11y"
+    "test:a11y": "playwright test --grep @a11y",
+    "release": "scripts/release.sh"
   },
   "private": true,
   "packageManager": "npm@11.19.1",

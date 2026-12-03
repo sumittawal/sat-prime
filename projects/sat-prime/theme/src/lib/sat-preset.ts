@@ -29,6 +29,9 @@ const toastCss = `
     inline-size: 1.25rem;
     block-size: 1.25rem;
     transform: rotate(-90deg);
+    /* PrimeNG's close button is absolutely positioned at the end; keep the ring clear of it. */
+    margin-inline-end: calc(var(--p-toast-close-button-width, 1.5rem) - 0.5rem);
+    margin-block-start: -0.25rem;
   }
   .sat-toast-ring circle {
     stroke-dashoffset: 0;
@@ -133,6 +136,8 @@ const inputtextCss = `
 
 /** Tone-coloured confirm icons; classes are added by SatConfirmation. */
 const confirmdialogCss = `
+  /* Overlay is appended to body, so an inherited text-align (e.g. right) would reach the message. */
+  .p-confirmdialog-message { text-align: left; }
   .p-confirmdialog-icon.sat-confirm-icon-success { color: light-dark(var(--p-green-500, #22c55e), var(--p-green-400, #4ade80)); }
   .p-confirmdialog-icon.sat-confirm-icon-info { color: light-dark(var(--p-blue-500, #3b82f6), var(--p-blue-400, #60a5fa)); }
   .p-confirmdialog-icon.sat-confirm-icon-warning { color: light-dark(var(--p-amber-500, #f59e0b), var(--p-amber-400, #fbbf24)); }

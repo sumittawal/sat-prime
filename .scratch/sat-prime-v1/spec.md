@@ -45,9 +45,8 @@ sat-prime/ui     → SatField, SatLabel, SatConfirmDialog, SatConfirmation,
                    SatToast, SatToastService
 ```
 
-The primary `sat-prime` entry point is intentionally empty: ng-packagr cannot
-re-export secondary entry points from the primary without breaking `rootDir`.
-Consumers import the subpaths.
+The primary `sat-prime` entry point re-exports both secondary entry points by
+package name, so consumers can import from the root or the subpaths.
 
 ### Theme
 

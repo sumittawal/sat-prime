@@ -21,9 +21,9 @@ Public entry points:
   `SatInputNumber`, `SatCascadeSelect`, `SatTreeSelect`, `SatConfirmDialog`, `SatConfirmation`,
   `SatToastMessage`, `SatToastService`
 
-The `sat-prime` root entry point is intentionally empty. ng-packagr cannot
-re-export secondary entry points from the primary entry point, so imports use
-the subpaths above.
+The `sat-prime` root entry point re-exports both, so either import style works.
+It must reference them by package name (`sat-prime/ui`), not by relative path,
+which would break ng-packagr's `rootDir`.
 
 ## Commands
 
@@ -36,6 +36,14 @@ npm run build:lib       # ng build sat-prime (all entry points)
 npm run start           # ng serve SatPrimeDemo
 npm run test            # unit tests (Vitest via @angular/build:unit-test)
 npm run storybook       # component demos + docs (added in SP-03)
+npm run release         # build + tag dist-v<version> locally; `npm run release -- <remote-url>` pushes the tag
+```
+
+Consuming apps install the tag (bump `projects/sat-prime/package.json` version first). npm 12 blocks
+git dependencies by default, so pass `--allow-git=root` or set `allow-git=root` in the app's `.npmrc`:
+
+```bash
+npm install --allow-git=root "git+https://github.com/sumittawal/sat-prime.git#dist-v0.2.0" primeng @primeuix/themes
 ```
 
 There is no `ng serve` for a library. Use Storybook for component-level work and
@@ -67,7 +75,7 @@ There is no `ng serve` for a library. Use Storybook for component-level work and
 
 ```
 projects/sat-prime/
-  src/public-api.ts          primary entry point (intentionally empty)
+  src/public-api.ts          primary entry point (re-exports theme + ui)
   theme/                     secondary entry point: sat-prime/theme
   ui/                        secondary entry point: sat-prime/ui
 projects/sat-prime-demo/     SatPrimeDemo app

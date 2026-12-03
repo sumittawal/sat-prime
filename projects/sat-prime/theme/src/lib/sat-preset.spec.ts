@@ -81,4 +81,10 @@ describe('satPreset', () => {
     expect(TestBed.inject(ConfirmationService)).toBeInstanceOf(ConfirmationService);
     expect(TestBed.inject(MessageService)).toBeInstanceOf(MessageService);
   });
+
+  it('keeps the confirm dialog message left aligned', () => {
+    const components = (satPreset as { components?: Record<string, { css?: string }> }).components;
+
+    expect(components?.['confirmdialog']?.css).toContain('.p-confirmdialog-message { text-align: left; }');
+  });
 });

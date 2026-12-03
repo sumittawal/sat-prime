@@ -20,3 +20,5 @@ export { SatTreeSelect } from './lib/tree-select/sat-tree-select';
 export { SatToastMessage } from './lib/toast/sat-toast-message/sat-toast-message';
 export { SatToastService } from './lib/toast/sat-toast';
 export type { SatToastOptions } from './lib/toast/sat-toast';
+export { SatPassword } from './lib/password/sat-password';
+export { SatInputMask } from './lib/input-mask/sat-input-mask';
